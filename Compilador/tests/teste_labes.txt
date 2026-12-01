@@ -1,0 +1,17 @@
+
+int n = 5;
+int soma = 0;
+func somarAteZero {
+    if (n > 0) {
+        soma = soma + n;
+        n = n - 1;
+        Call(somarAteZero);
+    }
+}
+
+Call(saudacao);
+Call(somarAteZero);
+Print("Soma 5..1 = ");
+Print(soma);
+
+func saudacao Print("Iniciando calculo2...\n");
