@@ -27,8 +27,32 @@ namespace Compilador.Semantico
 
         public Expressao AnalisarExpressao()
         {
+            return AnalisarComparacao();
+        }
 
-            return AnalisarAdicao();
+        private Expressao AnalisarComparacao()
+        {
+            Expressao esquerda = AnalisarAdicao();
+
+            while (EhComparacao(TokenAtual))
+            {
+                Token? operador = ConsumirToken();
+                Expressao direita = AnalisarAdicao();
+
+                esquerda = new BinariaExpressao
+                {
+                    Esquerda = esquerda,
+                    Direita = direita,
+                    Operador = operador
+                };
+            }
+            return esquerda;
+        }
+
+        private bool EhComparacao(Token? token)
+        {
+            if (token == null) return false;
+            return new int[] { (int)CodigosEnum.CODIGO_MAIOR, (int)CodigosEnum.CODIGO_MENOR, (int)CodigosEnum.CODIGO_IGUAL, (int)CodigosEnum.CODIGO_DIFERENTE }.Contains(token.GetTokenType());
         }
 
 

@@ -1,0 +1,5 @@
+dotnet run
+
+C:\Users\sogge\AppData\Local\bin\NASM\nasm.exe -f win64 output.asm -o programa.obj
+
+set PATH=C:\msys64\ucrt64\bin;%PATH% && gcc -m64 -nostdlib -Wl,-e,main -Wl,--subsystem,console programa.obj -lkernel32 -o programa.exe

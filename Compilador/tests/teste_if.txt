@@ -1,0 +1,5 @@
+int a = 10;
+int b = 20;
+if (a < b) Print("A menor que B");
+if (a > b) Print("A maior que B");
+Print("\nFim do teste if");

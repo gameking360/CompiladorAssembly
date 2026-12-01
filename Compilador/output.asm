@@ -9,13 +9,17 @@ fator_100       dd 100.0
 meio_decimal    dd 0.5
 limite_decimal  dd 9.0e16
 erro_decimal    dw 69, 82, 82, 79, 0 ; ERRO
-constante_1 db 68, 0, 105, 0, 103, 0, 105, 0, 116, 0, 101, 0, 32, 0, 117, 0, 109, 0, 32, 0, 118, 0, 97, 0, 108, 0, 111, 0, 114, 0, 58, 0, 0
+constante_1 db 10, 0, 68, 0, 105, 0, 103, 0, 105, 0, 116, 0, 101, 0, 32, 0, 115, 0, 101, 0, 117, 0, 32, 0, 110, 0, 111, 0, 109, 0, 101, 0, 58, 0, 32, 0, 0
 constante_1_len equ ($ - constante_1) / 2
-a dd 0
-constante_2 db 10, 0, 67, 0, 97, 0, 108, 0, 99, 0, 117, 0, 108, 0, 97, 0, 110, 0, 100, 0, 111, 0, 0
+constante_2 db 10, 0, 68, 0, 105, 0, 103, 0, 105, 0, 116, 0, 101, 0, 32, 0, 115, 0, 117, 0, 97, 0, 32, 0, 105, 0, 100, 0, 97, 0, 100, 0, 101, 0, 58, 0, 32, 0, 0
 constante_2_len equ ($ - constante_2) / 2
-constante_3 db 10, 0, 68, 0, 105, 0, 103, 0, 105, 0, 116, 0, 101, 0, 32, 0, 115, 0, 101, 0, 117, 0, 32, 0, 116, 0, 101, 0, 120, 0, 116, 0, 111, 0, 58, 0, 32, 0, 0
+idade dd 0
+constante_3 db 86, 0, 111, 0, 99, 0, 234, 0, 32, 0, 233, 0, 32, 0, 109, 0, 97, 0, 105, 0, 111, 0, 114, 0, 32, 0, 100, 0, 101, 0, 32, 0, 105, 0, 100, 0, 97, 0, 100, 0, 101, 0, 33, 0, 0
 constante_3_len equ ($ - constante_3) / 2
+constante_4 db 86, 0, 111, 0, 99, 0, 234, 0, 32, 0, 233, 0, 32, 0, 109, 0, 101, 0, 110, 0, 111, 0, 114, 0, 32, 0, 100, 0, 101, 0, 32, 0, 105, 0, 100, 0, 97, 0, 100, 0, 101, 0, 33, 0, 0
+constante_4_len equ ($ - constante_4) / 2
+constante_5 dd 18
+constante_6 dd 18
 
 section .bss
 written resd 1
@@ -25,8 +29,8 @@ buffer_input resw 257
                                             chars_read   resd 1
 buffer_print_decimal resw 32
 buffer_print_int resw 12
-texto resw 257
-texto_len resd 1
+nome resw 257
+nome_len resd 1
 
 section .text
 global main
@@ -46,8 +50,16 @@ pop rax
                                     mov r8d, eax
                                     pop rdx
                                     call Print
-lea rcx, [rel a]
-call ReadInt
+lea rcx, [rel nome]
+call Read
+lea rax, [rel nome]
+push rax
+mov eax, [rel chars_read]
+push rax
+pop rax
+                                    mov r8d, eax
+                                    pop rdx
+                                    call Print
 lea rax, [constante_2] 
 push rax
 mov eax, constante_2_len
@@ -56,46 +68,44 @@ pop rax
                                     mov r8d, eax
                                     pop rdx
                                     call Print
-mov eax, [rel a]
-push rax
-mov eax, 10
-mov ecx, eax
-pop rax
-add eax, ecx
-
-mov [rel a], eax
-mov eax, [rel a]
-push rax
-mov eax, 10
-mov ecx, eax
-pop rax
-add eax, ecx
-
-mov [rel a], eax
-mov ecx, [rel a]
+lea rcx, [rel idade]
+call ReadInt
+mov ecx, [rel idade]
 call ConverterInt
 pop rax
                                     mov r8d, eax
                                     pop rdx
                                     call Print
-lea rax, [constante_3] 
+mov eax, [rel idade]
 push rax
-mov eax, constante_3_len
-push rax
+mov eax, 18
+mov ecx, eax
 pop rax
-                                    mov r8d, eax
-                                    pop rdx
-                                    call Print
-lea rcx, [rel texto]
-call Read
-lea rax, [rel texto]
+cmp eax, ecx
+setl al
+movzx eax, al
+
+cmp eax, 0
+je .if_end_1
+sub rsp, 32
+call menorDeIdade
+add rsp, 32
+.if_end_1:
+mov eax, [rel idade]
 push rax
-mov eax, [rel chars_read]
-push rax
+mov eax, 18
+mov ecx, eax
 pop rax
-                                    mov r8d, eax
-                                    pop rdx
-                                    call Print
+cmp eax, ecx
+setg al
+movzx eax, al
+
+cmp eax, 0
+je .if_end_2
+sub rsp, 32
+call maiorDeIdade
+add rsp, 32
+.if_end_2:
 
  xor ecx, ecx
     call ExitProcess
@@ -485,7 +495,7 @@ call Read
 .erro:
     xorps xmm0, xmm0
     jmp .gravar
- Read:
+Read:
     push rsi
     sub rsp, 48
 
@@ -535,5 +545,29 @@ call Read
     mov dword [rel chars_read], 0
     add rsp, 48
     pop rsi
+    ret
+maiorDeIdade:
+    sub rsp, 40
+lea rax, [constante_3] 
+push rax
+mov eax, constante_3_len
+push rax
+pop rax
+                                    mov r8d, eax
+                                    pop rdx
+                                    call Print
+    add rsp, 40
+    ret
+menorDeIdade:
+    sub rsp, 40
+lea rax, [constante_4] 
+push rax
+mov eax, constante_4_len
+push rax
+pop rax
+                                    mov r8d, eax
+                                    pop rdx
+                                    call Print
+    add rsp, 40
     ret
 

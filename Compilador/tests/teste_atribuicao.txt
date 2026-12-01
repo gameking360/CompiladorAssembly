@@ -1,0 +1,11 @@
+int x = 100;
+Print("Valor inicial: ");
+Print(x);
+
+x = x + 50;
+Print("\nApos soma (150): ");
+Print(x);
+
+x = x * 2;
+Print("\nApos multiplicacao (300): ");
+Print(x);

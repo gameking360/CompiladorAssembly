@@ -86,6 +86,26 @@ namespace Compilador.Util
                     codigo.AppendLine("idiv ecx");
                     codigo.AppendLine("mov eax, edx");
                     break;
+                case (int)CodigosEnum.CODIGO_MAIOR:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setg al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_MENOR:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setl al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_IGUAL:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("sete al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_DIFERENTE:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setne al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
                 default:
                     break;
             }

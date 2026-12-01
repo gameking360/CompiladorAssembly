@@ -5,7 +5,7 @@ namespace Compilador.Constantes
     {
 
 
-        public static readonly string[] NECESSITA_PARENTESES = new string[] { "while", "for", "if", "Print","Read" };
+        public static readonly string[] NECESSITA_PARENTESES = new string[] { "while", "for", "if", "Print", "Read", "Call" };
 
         public static readonly int[] CODIGOS_TIPOS = new[] { (int)CodigosEnum.CODIGO_TIPO_INT,
                                                                (int)CodigosEnum.CODIGO_TIPO_STRING,
@@ -42,7 +42,16 @@ namespace Compilador.Constantes
             new KeyValuePair<string,int>(";",15),
             new KeyValuePair<string,int>("(",(int)CodigosEnum.CODIGO_ABRE_PARENTESES),
             new KeyValuePair<string,int>(")",(int)CodigosEnum.CODIGO_FECHA_PARENTESES),
-            new KeyValuePair<string,int>("%",28)
+            new KeyValuePair<string,int>("{",(int)CodigosEnum.CODIGO_ABRE_CHAVES),
+            new KeyValuePair<string,int>("}",(int)CodigosEnum.CODIGO_FECHA_CHAVES),
+            new KeyValuePair<string,int>("%",28),
+            new KeyValuePair<string,int>(">",(int)CodigosEnum.CODIGO_MAIOR),
+            new KeyValuePair<string,int>("<",(int)CodigosEnum.CODIGO_MENOR),
+            new KeyValuePair<string,int>("==",(int)CodigosEnum.CODIGO_IGUAL),
+            new KeyValuePair<string,int>("!=",(int)CodigosEnum.CODIGO_DIFERENTE),
+            new KeyValuePair<string,int>("func",(int)CodigosEnum.CODIGO_FUNC),
+            new KeyValuePair<string,int>("return",(int)CodigosEnum.CODIGO_RETURN),
+            new KeyValuePair<string,int>("Call",(int)CodigosEnum.CODIGO_CALL)
             ]
             );
 

@@ -55,12 +55,21 @@ namespace Compilador.Semantico
 
         public void ExecutarAcao(int action, Token token)
         {
-            while (!token.IsQueueEmpty())
+            var tokensFila = token.GetQueueCopy();
+
+            if (action == 40 || action == 42)
             {
-                var primeiroDaFila = token.Dequeue();
-                if (action == 6 && this.isInFunctionDeclaration) this.isInFunctionDeclaration = false;
-                if (action == 7 && !this.isPrintOperation) this.isPrintOperation = true;
-                this.ExecutarAcao(primeiroDaFila.GetTokenType(), primeiroDaFila);
+                while (!token.IsQueueEmpty()) token.Dequeue();
+            }
+            else
+            {
+                while (!token.IsQueueEmpty())
+                {
+                    var primeiroDaFila = token.Dequeue();
+                    if (action == 6 && this.isInFunctionDeclaration) this.isInFunctionDeclaration = false;
+                    if (action == 7 && !this.isPrintOperation) this.isPrintOperation = true;
+                    this.ExecutarAcao(primeiroDaFila.GetTokenType(), primeiroDaFila);
+                }
             }
 
             switch (action)
@@ -107,6 +116,24 @@ namespace Compilador.Semantico
                     break;
                 case 7:
                     this.ExecutaSaida(token);
+                    break;
+                case 8:
+                    this.ExecutaWhile(tokensFila);
+                    break;
+                case 10:
+                    this.ExecutaIf(tokensFila);
+                    break;
+                case 40:
+                    this.ExecutaFunc(tokensFila);
+                    break;
+                case 42:
+                    this.ExecutaCall(tokensFila);
+                    break;
+                case (int)CodigosEnum.CODIGO_ABRE_CHAVES:
+                    this.ExecutaAbreChaves();
+                    break;
+                case (int)CodigosEnum.CODIGO_FECHA_CHAVES:
+                    this.ExecutaFechaChaves();
                     break;
                 case 11 or 12 or 13 or 14:
                     this.AdicionarTipo(token);
@@ -195,8 +222,9 @@ namespace Compilador.Semantico
                 case (int)CodigosEnum.CODIGO_LITERAL_INT or (int)CodigosEnum.CODIGO_LITERAL_DECIMAL or 
                      (int) CodigosEnum.CODIGO_LITERAL_BOOL:
 
-
-                    this.declaracaoVariaveis.AppendLine($"{nome} {GetTypeAssemby()} {token.GetLexeme()}");
+                    var asmType = GetTypeAssemby();
+                    if (string.IsNullOrEmpty(asmType)) asmType = "dd";
+                    this.declaracaoVariaveis.AppendLine($"{nome} {asmType} {token.GetLexeme()}");
                     break;
 
                 default:
@@ -327,7 +355,14 @@ erro_decimal    dw 69, 82, 82, 79, 0 ; ERRO");
 
         private void AdicionarCodigo(string codigo)
         {
-            this.code.AppendLine(codigo);
+            if (this.isInFunctionDefinition)
+            {
+                this.funcoesPersonalizadas.AppendLine(codigo);
+            }
+            else
+            {
+                this.code.AppendLine(codigo);
+            }
         }
 
         private void IniciarSessaoEspecial()
@@ -735,7 +770,7 @@ call Read
     xorps xmm0, xmm0
     jmp .gravar");
 
-            this.funcoesPersonalizadas.AppendLine(@" Read:
+            this.funcoesPersonalizadas.AppendLine(@"Read:
     push rsi
     sub rsp, 48
 
@@ -927,13 +962,114 @@ call Read
             this.isInFunctionDeclaration = false;
             this.isPrintOperation = false;
             this.tipo = null;
+
+            if (this.rotulosFimWhile.Count > 0 && this.rotulosInicioWhile.Count > 0)
+            {
+                var rotuloInicio = this.rotulosInicioWhile.Pop();
+                var rotuloFim = this.rotulosFimWhile.Pop();
+                this.AdicionarCodigo($"jmp {rotuloInicio}");
+                this.AdicionarCodigo($"{rotuloFim}:");
+                return;
+            }
+
+            if (this.rotulos.Count > 0)
+            {
+                var rotulo = this.rotulos.Pop();
+                this.AdicionarCodigo($"{rotulo}:");
+            }
+        }
+
+        private int contadorIf = 0;
+        private int contadorWhile = 0;
+        private Stack<string> rotulosInicioWhile = new Stack<string>();
+        private Stack<string> rotulosFimWhile = new Stack<string>();
+
+        private void ExecutaIf(List<Token> tokensCondicao)
+        {
+            contadorIf++;
+            string rotuloFim = $".if_end_{contadorIf}";
+
+            if (tokensCondicao.Count > 0)
+            {
+                var codigoCondicao = ExpressaoService.CompilarExpressao(new VariavelService(tokensCondicao).AnalisarExpressao());
+                this.AdicionarCodigo(codigoCondicao);
+                this.AdicionarCodigo("cmp eax, 0");
+                this.AdicionarCodigo($"je {rotuloFim}");
+            }
+
+            this.rotulos.Push(rotuloFim);
+        }
+
+        private void ExecutaWhile(List<Token> tokensCondicao)
+        {
+            contadorWhile++;
+            string rotuloInicio = $".while_start_{contadorWhile}";
+            string rotuloFim = $".while_end_{contadorWhile}";
+
+            this.AdicionarCodigo($"{rotuloInicio}:");
+
+            if (tokensCondicao.Count > 0)
+            {
+                var codigoCondicao = ExpressaoService.CompilarExpressao(new VariavelService(tokensCondicao).AnalisarExpressao());
+                this.AdicionarCodigo(codigoCondicao);
+                this.AdicionarCodigo("cmp eax, 0");
+                this.AdicionarCodigo($"je {rotuloFim}");
+            }
+
+            this.rotulosInicioWhile.Push(rotuloInicio);
+            this.rotulosFimWhile.Push(rotuloFim);
         }
 
 
 
+        private bool isAwaitingFunctionBody = false;
+
         private void AdicionarExpressaoDeclaracao(Token token)
         {
             this.expressaoInicializacao.Add(token);
+        }
+
+        private void ExecutaFunc(List<Token> tokensFila)
+        {
+            var tokenNome = tokensFila.FirstOrDefault(t => t.GetTokenType() == (int)CodigosEnum.CODIGO_IDENTIFIER) ?? tokensFila.FirstOrDefault();
+            if (tokenNome != null)
+            {
+                var nomeFunc = tokenNome.GetLexeme();
+                isAwaitingFunctionBody = true;
+                this.funcoesPersonalizadas.AppendLine($"{nomeFunc}:");
+                this.funcoesPersonalizadas.AppendLine("    sub rsp, 40");
+            }
+        }
+
+        private void ExecutaAbreChaves()
+        {
+            if (isAwaitingFunctionBody)
+            {
+                isInFunctionDefinition = true;
+                isAwaitingFunctionBody = false;
+            }
+        }
+
+        private void ExecutaFechaChaves()
+        {
+            if (isInFunctionDefinition)
+            {
+                this.funcoesPersonalizadas.AppendLine("    add rsp, 40");
+                this.funcoesPersonalizadas.AppendLine("    ret");
+                isInFunctionDefinition = false;
+            }
+        }
+
+        private void ExecutaCall(List<Token> tokensFila)
+        {
+            var tokenNome = tokensFila.FirstOrDefault(t => t.GetTokenType() == (int)CodigosEnum.CODIGO_IDENTIFIER) ?? tokensFila.FirstOrDefault();
+            if (tokenNome != null)
+            {
+                var nomeFunc = tokenNome.GetLexeme();
+                this.AdicionarCodigo("sub rsp, 32");
+                this.AdicionarCodigo($"call {nomeFunc}");
+                this.AdicionarCodigo("add rsp, 32");
+            }
         }
 
 

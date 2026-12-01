@@ -1,0 +1,8 @@
+func saudacao {
+    Print("Primeiro comando da funcao");
+    Print("\nSegundo comando da funcao");
+}
+
+Print("Inicio do programa");
+Call(saudacao);
+Print("\nFim do programa");

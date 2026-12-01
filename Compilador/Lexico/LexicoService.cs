@@ -39,21 +39,15 @@ namespace Compilador.Lexico
 
                     if (Constants.TOKENS_RESERVADOS.ContainsKey(sb.ToString()))
                     {
-
                         if (Constants.NECESSITA_PARENTESES.IndexOf(token.GetLexeme()) >= 0)
                         {
-                            Position++;
-                            while (TemEntrada() && this.Input[Position] != ')')
-                            {
-                                token.Enqueue(GetProximoToken());
-                            }
-
+                            return ProcessarParenteses(token);
                         }
                     }
                     return token;
                 }
 
-                if(atual == ';' || atual == ')')
+                if(atual == ';' || atual == ')' || atual == '{' || atual == '}')
                 {
                     if (sb.Length == 0)
                         return GetToken(atual.ToString());
@@ -86,16 +80,20 @@ namespace Compilador.Lexico
                 if (Constants.TOKENS_RESERVADOS.ContainsKey(sb.ToString()))
                 {
                     var token = GetToken(sb.ToString());
-                    if (Constants.NECESSITA_PARENTESES.IndexOf(token.GetLexeme()) >= 0)
+                    if (token.GetTokenType() == (int)CodigosEnum.CODIGO_FUNC)
                     {
-                        Position++;
-                        while (TemEntrada() &&  !new[] {')', ';'}.Contains(this.Input[Position]))
+                        while (TemEntrada() && char.IsWhiteSpace(this.Input[Position])) Position++;
+                        var proximo = GetProximoToken();
+                        if (proximo != null)
                         {
-                            token.Enqueue(GetProximoToken());
-                            this.Position++;
+                            token.Enqueue(proximo);
                         }
                         return token;
+                    }
 
+                    if (Constants.NECESSITA_PARENTESES.IndexOf(token.GetLexeme()) >= 0)
+                    {
+                        return ProcessarParenteses(token);
                     }
                 }
 
@@ -105,6 +103,29 @@ namespace Compilador.Lexico
 
             return GetToken(sb.ToString());
 
+        }
+
+        private Token ProcessarParenteses(Token token)
+        {
+            while (TemEntrada() && char.IsWhiteSpace(this.Input[Position])) Position++;
+            if (TemEntrada() && this.Input[Position] == '(')
+            {
+                Position++;
+            }
+
+            while (TemEntrada())
+            {
+                while (TemEntrada() && char.IsWhiteSpace(this.Input[Position])) Position++;
+                if (TemEntrada() && this.Input[Position] == ')')
+                {
+                    Position++;
+                    break;
+                }
+                var proximo = GetProximoToken();
+                if (proximo == null) break;
+                token.Enqueue(proximo);
+            }
+            return token;
         }
 
         

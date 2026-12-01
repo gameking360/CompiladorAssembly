@@ -1,0 +1,9 @@
+string nome = Read("\nDigite seu nome: ");
+
+int idade = Read("\nDigite sua idade: ");
+
+func maiorDeIdade Print("Você é maior de idade!");
+func menorDeIdade Print("Você é menor de idade!");
+
+if (idade < 18) Call(menorDeIdade);
+if (idade > 18) Call(maiorDeIdade);

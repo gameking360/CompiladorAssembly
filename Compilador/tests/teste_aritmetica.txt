@@ -1,0 +1,17 @@
+int a = 10;
+int b = 20;
+int soma = a + b;
+Print("Soma: ");
+Print(soma);
+
+int subtracao = b - a;
+Print("\nSubtracao: ");
+Print(subtracao);
+
+int mult = a * 5;
+Print("\nMultiplicacao: ");
+Print(mult);
+
+int divisao = b / 2;
+Print("\nDivisao: ");
+Print(divisao);
