@@ -58,3 +58,10 @@ nunit-*.xml
 
 
 .vs/
+
+# Artefatos gerados pelo compilador Assembly e publish
+output.asm
+*.obj
+*.exe
+publish/
+publish_*/

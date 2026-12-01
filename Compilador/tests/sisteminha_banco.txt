@@ -1,0 +1,94 @@
+Print("====================================\n");
+Print("   MINI SISTEMA BANCARIO (x86_64)   \n");
+Print("====================================\n");
+
+string titular = Read("Nome do titular: ");
+int saldo = Read("Saldo inicial (R$): ");
+int qtdDepositos = 0;
+int qtdSaques = 0;
+int opcao = -1;
+
+func mostrarMenu {
+    Print("\n--- MENU ---\n");
+    Print("[1] Consultar Saldo\n");
+    Print("[2] Depositar\n");
+    Print("[3] Sacar\n");
+    Print("[4] Simular Rendimento (1% ao mes)\n");
+    Print("[0] Sair\n");
+}
+
+func mostrarSaldo {
+    Print("\nTitular: ");
+    Print(titular);
+    Print(" | Saldo atual: R$ ");
+    Print(saldo);
+    Print("\n");
+}
+
+while (opcao != 0) {
+    Call(mostrarMenu);
+    opcao = Read("Escolha uma opcao: ");
+
+    if (opcao == 1) {
+        Call(mostrarSaldo);
+    }
+
+    if (opcao == 2) {
+        int valorDep = Read("Valor do deposito: ");
+        if (valorDep > 0) {
+            saldo = saldo + valorDep;
+            qtdDepositos = qtdDepositos + 1;
+            Print("Deposito realizado! Novo saldo: R$ ");
+            Print(saldo);
+            Print("\n");
+        }
+        if (valorDep < 1) {
+            Print("Valor invalido para deposito.\n");
+        }
+    }
+
+    if (opcao == 3) {
+        int valorSaq = Read("Valor do saque: ");
+        if (valorSaq > saldo) {
+            Print("Saldo insuficiente! Disponivel: R$ ");
+            Print(saldo);
+            Print("\n");
+        }
+        if (valorSaq < saldo + 1) {
+            if (valorSaq > 0) {
+                saldo = saldo - valorSaq;
+                qtdSaques = qtdSaques + 1;
+                Print("Saque realizado! Novo saldo: R$ ");
+                Print(saldo);
+                Print("\n");
+            }
+        }
+    }
+
+    if (opcao == 4) {
+        int meses = Read("Quantos meses simular: ");
+        int saldoSim = saldo;
+        int m = 1;
+        while (m < meses + 1) {
+            int juros = saldoSim / 100;
+            saldoSim = saldoSim + juros;
+            Print("Mes ");
+            Print(m);
+            Print(": R$ ");
+            Print(saldoSim);
+            Print("\n");
+            m = m + 1;
+        }
+    }
+}
+
+Print("\n====================================\n");
+Print("Resumo final - Titular: ");
+Print(titular);
+Print("\nSaldo final: R$ ");
+Print(saldo);
+Print("\nDepositos: ");
+Print(qtdDepositos);
+Print(" | Saques: ");
+Print(qtdSaques);
+Print("\nObrigado por usar o sistema!\n");

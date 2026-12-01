@@ -1,17 +1,24 @@
 int a = 10;
 int b = 20;
 int soma = a + b;
+int sub = b - a;
+int mult = a * 5;
+int div = b / 2;
+int mod = 17 % 5;
+int par = (5 + 10) * 2;
+int neg = -a;
+
 Print("Soma: ");
 Print(soma);
-
-int subtracao = b - a;
-Print("\nSubtracao: ");
-Print(subtracao);
-
-int mult = a * 5;
-Print("\nMultiplicacao: ");
+Print("\nSub: ");
+Print(sub);
+Print("\nMult: ");
 Print(mult);
-
-int divisao = b / 2;
-Print("\nDivisao: ");
-Print(divisao);
+Print("\nDiv: ");
+Print(div);
+Print("\nMod: ");
+Print(mod);
+Print("\nPar: ");
+Print(par);
+Print("\nNeg: ");
+Print(neg);

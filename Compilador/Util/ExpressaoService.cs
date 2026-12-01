@@ -52,7 +52,7 @@ namespace Compilador.Util
 
         private static void GerarIdentificador(IdentificadorExpressao identificador)
         {
-            codigo.AppendLine($"mov eax, [rel {identificador.Token.GetLexeme()}]");
+            codigo.AppendLine($"mov eax, [rel var_{identificador.Token.GetLexeme()}]");
         }
 
         private static void GerarBinario(BinariaExpressao binario)

@@ -97,6 +97,21 @@ namespace Compilador.Semantico
 
         private Expressao AnalisarPrimario()
         {
+            if (TokenAtual != null && TokenAtual.GetTokenType() == 2)
+            {
+                Token operadorMenos = ConsumirToken()!;
+                Expressao operando = AnalisarPrimario();
+                return new BinariaExpressao
+                {
+                    Esquerda = new LiteralExpressao
+                    {
+                        Token = new Token((int)CodigosEnum.CODIGO_LITERAL_INT, "0")
+                    },
+                    Operador = operadorMenos,
+                    Direita = operando
+                };
+            }
+
             if (EhLiteral(TokenAtual))
             {
                 return new LiteralExpressao
@@ -137,7 +152,7 @@ namespace Compilador.Semantico
         {
             if (token == null) return false;
 
-            return new int[] { 3, 4 }.Contains(token.GetTokenType());
+            return new int[] { 3, 4, 28 }.Contains(token.GetTokenType());
         }
 
         private bool EhLiteral(Token? token)
@@ -153,8 +168,9 @@ namespace Compilador.Semantico
             }.Contains(tipo);
         }
 
-        private bool EhAbreParenteses(Token token)
+        private bool EhAbreParenteses(Token? token)
         {
+            if (token == null) return false;
             return (int)CodigosEnum.CODIGO_ABRE_PARENTESES == token.GetTokenType();
         }
 

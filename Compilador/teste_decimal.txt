@@ -1,3 +1,0 @@
-decimal d1 = 12.34;
-Print("Decimal 1: ");
-Print(d1);

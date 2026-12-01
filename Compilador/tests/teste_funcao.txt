@@ -1,8 +1,22 @@
-func saudacao {
-    Print("Primeiro comando da funcao");
-    Print("\nSegundo comando da funcao");
+func linhaUnica Print("func1=OK");
+
+func comBloco {
+    Print("\nfunc2=A,");
+    Print("B");
 }
 
-Print("Inicio do programa");
-Call(saudacao);
-Print("\nFim do programa");
+int n = 5;
+int somaRec = 0;
+func rec {
+    if (n > 0) {
+        somaRec = somaRec + n;
+        n = n - 1;
+        Call(rec);
+    }
+}
+
+Call(linhaUnica);
+Call(comBloco);
+Call(rec);
+Print("\nrec=");
+Print(somaRec);

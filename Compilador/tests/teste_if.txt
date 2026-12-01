@@ -1,5 +1,10 @@
 int a = 10;
 int b = 20;
-if (a < b) Print("A menor que B");
-if (a > b) Print("A maior que B");
-Print("\nFim do teste if");
+
+if (a < b) Print("menor=OK");
+if (a > b) Print("ERRO_MAIOR");
+if (a == 10) {
+    Print("\nbloco_eq=1,");
+    Print(2);
+}
+if (a != b) Print("\ndiferente=OK");

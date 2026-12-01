@@ -1,9 +1,0 @@
-int a = Read("Digite um valor:");
-Print("\nCalculando");
-
-a = a + 10;
-Print(a);
-
-
-string texto = Read("\nDigite seu texto: ");
-Print(texto);

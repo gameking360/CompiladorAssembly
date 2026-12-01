@@ -28,7 +28,7 @@ namespace Compilador
 
             var final = this.Semantico.ExecutarFim();
 
-            _ = FileService.SalvarArquivo("output.asm", final);
+            FileService.SalvarArquivo("output.asm", final).GetAwaiter().GetResult();
         }
 
         public void IniciarCompilador()

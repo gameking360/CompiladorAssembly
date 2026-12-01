@@ -1,9 +1,0 @@
-int x = 5;
-int y = 10;
-int z = x + y * 2;
-Print("Resultado X: ");
-Print(x);
-Print("\nResultado Y: ");
-Print(y);
-Print("\nResultado Z (5 + 10 * 2): ");
-Print(z);
