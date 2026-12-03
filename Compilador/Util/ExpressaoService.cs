@@ -52,7 +52,7 @@ namespace Compilador.Util
 
         private static void GerarIdentificador(IdentificadorExpressao identificador)
         {
-            codigo.AppendLine($"mov eax, [rel {identificador.Token.GetLexeme()}]");
+            codigo.AppendLine($"mov eax, [rel var_{identificador.Token.GetLexeme()}]");
         }
 
         private static void GerarBinario(BinariaExpressao binario)
@@ -85,6 +85,26 @@ namespace Compilador.Util
                     codigo.AppendLine("cdq");
                     codigo.AppendLine("idiv ecx");
                     codigo.AppendLine("mov eax, edx");
+                    break;
+                case (int)CodigosEnum.CODIGO_MAIOR:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setg al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_MENOR:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setl al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_IGUAL:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("sete al");
+                    codigo.AppendLine("movzx eax, al");
+                    break;
+                case (int)CodigosEnum.CODIGO_DIFERENTE:
+                    codigo.AppendLine("cmp eax, ecx");
+                    codigo.AppendLine("setne al");
+                    codigo.AppendLine("movzx eax, al");
                     break;
                 default:
                     break;

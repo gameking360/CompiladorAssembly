@@ -1,0 +1,40 @@
+Print("=== TESTE GERAL ===\n");
+
+int base = -(2 + 3) * 2;
+Print("base=");
+Print(base);
+Print(" lit=");
+Print(123);
+
+func imprimirPrimos {
+    Print("\nprimos=");
+    int num = 2;
+    while (num < 20) {
+        int ehPrimo = 1;
+        int d = 2;
+        while (d * d < num + 1) {
+            if (num % d == 0) ehPrimo = 0;
+            d = d + 1;
+        }
+        if (ehPrimo == 1) {
+            Print(num);
+            Print(" ");
+        }
+        num = num + 1;
+    }
+}
+
+Call(imprimirPrimos);
+
+int a = 0;
+int b = 1;
+int k = 0;
+Print("\nfib=");
+while (k < 8) {
+    Print(a);
+    Print(" ");
+    int prox = a + b;
+    a = b;
+    b = prox;
+    k = k + 1;
+}

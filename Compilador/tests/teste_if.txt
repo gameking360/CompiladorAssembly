@@ -1,0 +1,10 @@
+int a = 10;
+int b = 20;
+
+if (a < b) Print("menor=OK");
+if (a > b) Print("ERRO_MAIOR");
+if (a == 10) {
+    Print("\nbloco_eq=1,");
+    Print(2);
+}
+if (a != b) Print("\ndiferente=OK");

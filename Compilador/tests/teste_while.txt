@@ -1,0 +1,16 @@
+int i = 0;
+while (i < 5) i = i + 1;
+Print("simples=");
+Print(i);
+
+Print("\npares=");
+int n = 0;
+while (n < 8) {
+    int ehPar = 0;
+    if (n % 2 == 0) ehPar = 1;
+    if (ehPar == 1) {
+        Print(n);
+        Print(",");
+    }
+    n = n + 1;
+}

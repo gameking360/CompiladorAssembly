@@ -1,0 +1,15 @@
+int x = 100;
+Print("Inicial: ");
+Print(x);
+
+x = 42;
+int copia = x;
+Print("\nReatribuicao/Copia: ");
+Print(x);
+Print(",");
+Print(copia);
+
+int c=10+20*3;
+c=(c-10)/6;
+Print("\nCompacta: ");
+Print(c);

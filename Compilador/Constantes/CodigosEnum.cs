@@ -18,6 +18,18 @@ namespace Compilador.Constantes
         CODIGO_IDENTIFIER = 25,
 
         CODIGO_ABRE_PARENTESES,
-        CODIGO_FECHA_PARENTESES
+        CODIGO_FECHA_PARENTESES,
+
+        CODIGO_MAIOR = 30,
+        CODIGO_MENOR = 31,
+        CODIGO_IGUAL = 32,
+        CODIGO_DIFERENTE = 33,
+
+        CODIGO_FUNC = 40,
+        CODIGO_RETURN = 41,
+        CODIGO_CALL = 42,
+
+        CODIGO_ABRE_CHAVES = 50,
+        CODIGO_FECHA_CHAVES = 51
     }
 }

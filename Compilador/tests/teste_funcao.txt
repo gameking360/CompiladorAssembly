@@ -1,0 +1,22 @@
+func linhaUnica Print("func1=OK");
+
+func comBloco {
+    Print("\nfunc2=A,");
+    Print("B");
+}
+
+int n = 5;
+int somaRec = 0;
+func rec {
+    if (n > 0) {
+        somaRec = somaRec + n;
+        n = n - 1;
+        Call(rec);
+    }
+}
+
+Call(linhaUnica);
+Call(comBloco);
+Call(rec);
+Print("\nrec=");
+Print(somaRec);

@@ -123,6 +123,11 @@ namespace Compilador.Tokens
             return this.fila.Dequeue();
         }
 
+        public List<Token> GetQueueCopy()
+        {
+            return new List<Token>(this.fila);
+        }
+
         public void MostrarCodigos()
         {
             Console.WriteLine($"Token: {this.lexeme} | Tipo: {this.tokenType} - PILHA");
