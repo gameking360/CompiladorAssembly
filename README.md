@@ -205,10 +205,7 @@ CompiladorAssembly/
     ├── Util/ExpressaoService.cs         # Tradução de AST para x86_64
     ├── compilar.bat / compilar.sh       # Compilação + auto-instalação de dependências
     ├── run_tests.bat / run_tests.sh     # Execução da suíte de testes
-    ├── tests/                           # Suíte organizada por componente + mini sistema
-    ├── DICIONARIO.md                    # Referência de sintaxe
-    ├── TEORIA_SISTEMAS_OPERACIONAIS.md  # Teoria de SO (do .txt ao processo x64)
-    └── Executar_instrucoes.txt          # Comandos manuais de referência
+    └── tests/                           # Suíte organizada por componente + mini sistema
 ```
 
 ---
@@ -224,9 +221,3 @@ CompiladorAssembly/
 | [teste_funcao.txt](Compilador/tests/teste_funcao.txt) | Funções `func`/`Call` em linha única, bloco `{ ... }` e recursão |
 | [teste_geral.txt](Compilador/tests/teste_geral.txt) | Integração completa (números primos, Fibonacci, funções, loops aninhados e `Print` de literais/variáveis) |
 | [sisteminha_banco.txt](Compilador/tests/sisteminha_banco.txt) | **Mini Sistema Bancário Interativo** (menu em `while`, depósito, saque com validação, simulação de rendimento e extrato) |
-
----
-
-## Documentação Complementar
-- [Teoria de Sistemas Operacionais — Do `.txt` ao `.exe`](Compilador/TEORIA_SISTEMAS_OPERACIONAIS.md)
-- [Dicionário da Linguagem](Compilador/DICIONARIO.md)
